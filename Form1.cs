@@ -46,8 +46,8 @@ namespace MHD_C14_Pizza_Project
         }
         float CalculateTotalPrice()
         {
-            return GetSelectedSizePrice() +
-                GetSelectedCrustPrice() + CalculateToppingsPrice();
+            return (GetSelectedSizePrice() +
+                GetSelectedCrustPrice() + CalculateToppingsPrice())*(int)numericUpDown1.Value;
         }
         void UpdateTotalPrice()
         {
@@ -236,6 +236,11 @@ namespace MHD_C14_Pizza_Project
         {
             ResetForm();
             UpdateOrderSummary();
+        }
+
+        private void numericUpDown1_ValueChanged(object sender, EventArgs e)
+        {
+            UpdateTotalPrice();
         }
     }
 }

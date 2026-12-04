@@ -44,6 +44,8 @@
             this.chkGreenPeppers = new System.Windows.Forms.CheckBox();
             this.chkExtraCheese = new System.Windows.Forms.CheckBox();
             this.gbWhereToEat = new System.Windows.Forms.GroupBox();
+            this.rbTakeOut = new System.Windows.Forms.RadioButton();
+            this.rbEatIn = new System.Windows.Forms.RadioButton();
             this.lbOrderSummary = new System.Windows.Forms.Label();
             this.lbSize = new System.Windows.Forms.Label();
             this.lbSizeType = new System.Windows.Forms.Label();
@@ -57,12 +59,13 @@
             this.lbTotalPrice = new System.Windows.Forms.Label();
             this.btnOrderPizza = new System.Windows.Forms.Button();
             this.btnReset = new System.Windows.Forms.Button();
-            this.rbEatIn = new System.Windows.Forms.RadioButton();
-            this.rbTakeOut = new System.Windows.Forms.RadioButton();
+            this.numericUpDown1 = new System.Windows.Forms.NumericUpDown();
+            this.label2 = new System.Windows.Forms.Label();
             this.gbSize.SuspendLayout();
             this.gbCrustType.SuspendLayout();
             this.gbToppings.SuspendLayout();
             this.gbWhereToEat.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -264,12 +267,39 @@
             this.gbWhereToEat.Controls.Add(this.rbEatIn);
             this.gbWhereToEat.Font = new System.Drawing.Font("Lucida Sans Unicode", 16.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.gbWhereToEat.ForeColor = System.Drawing.Color.Black;
-            this.gbWhereToEat.Location = new System.Drawing.Point(264, 345);
+            this.gbWhereToEat.Location = new System.Drawing.Point(264, 354);
             this.gbWhereToEat.Name = "gbWhereToEat";
             this.gbWhereToEat.Size = new System.Drawing.Size(582, 109);
             this.gbWhereToEat.TabIndex = 7;
             this.gbWhereToEat.TabStop = false;
             this.gbWhereToEat.Text = "Where To Eat";
+            // 
+            // rbTakeOut
+            // 
+            this.rbTakeOut.AutoSize = true;
+            this.rbTakeOut.Location = new System.Drawing.Point(216, 50);
+            this.rbTakeOut.Name = "rbTakeOut";
+            this.rbTakeOut.Size = new System.Drawing.Size(159, 38);
+            this.rbTakeOut.TabIndex = 8;
+            this.rbTakeOut.TabStop = true;
+            this.rbTakeOut.Tag = "40";
+            this.rbTakeOut.Text = "Take Out";
+            this.rbTakeOut.UseVisualStyleBackColor = true;
+            this.rbTakeOut.CheckedChanged += new System.EventHandler(this.rbTakeOut_CheckedChanged);
+            // 
+            // rbEatIn
+            // 
+            this.rbEatIn.AutoSize = true;
+            this.rbEatIn.Checked = true;
+            this.rbEatIn.Location = new System.Drawing.Point(6, 50);
+            this.rbEatIn.Name = "rbEatIn";
+            this.rbEatIn.Size = new System.Drawing.Size(110, 38);
+            this.rbEatIn.TabIndex = 7;
+            this.rbEatIn.TabStop = true;
+            this.rbEatIn.Tag = "40";
+            this.rbEatIn.Text = "Eat In";
+            this.rbEatIn.UseVisualStyleBackColor = true;
+            this.rbEatIn.CheckedChanged += new System.EventHandler(this.rbEatIn_CheckedChanged);
             // 
             // lbOrderSummary
             // 
@@ -319,7 +349,7 @@
             this.lblToppings.Font = new System.Drawing.Font("Ink Free", 10.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblToppings.Location = new System.Drawing.Point(858, 277);
             this.lblToppings.Name = "lblToppings";
-            this.lblToppings.Size = new System.Drawing.Size(388, 62);
+            this.lblToppings.Size = new System.Drawing.Size(436, 62);
             this.lblToppings.TabIndex = 13;
             this.lblToppings.Text = "No Toppings";
             // 
@@ -388,7 +418,7 @@
             // btnOrderPizza
             // 
             this.btnOrderPizza.Font = new System.Drawing.Font("Lucida Sans Unicode", 16.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnOrderPizza.Location = new System.Drawing.Point(312, 492);
+            this.btnOrderPizza.Location = new System.Drawing.Point(377, 542);
             this.btnOrderPizza.Name = "btnOrderPizza";
             this.btnOrderPizza.Size = new System.Drawing.Size(209, 52);
             this.btnOrderPizza.TabIndex = 7;
@@ -399,7 +429,7 @@
             // btnReset
             // 
             this.btnReset.Font = new System.Drawing.Font("Lucida Sans Unicode", 16.8F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnReset.Location = new System.Drawing.Point(584, 492);
+            this.btnReset.Location = new System.Drawing.Point(637, 542);
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(209, 52);
             this.btnReset.TabIndex = 20;
@@ -407,32 +437,34 @@
             this.btnReset.UseVisualStyleBackColor = true;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
             // 
-            // rbEatIn
+            // numericUpDown1
             // 
-            this.rbEatIn.AutoSize = true;
-            this.rbEatIn.Checked = true;
-            this.rbEatIn.Location = new System.Drawing.Point(6, 50);
-            this.rbEatIn.Name = "rbEatIn";
-            this.rbEatIn.Size = new System.Drawing.Size(110, 38);
-            this.rbEatIn.TabIndex = 7;
-            this.rbEatIn.TabStop = true;
-            this.rbEatIn.Tag = "40";
-            this.rbEatIn.Text = "Eat In";
-            this.rbEatIn.UseVisualStyleBackColor = true;
-            this.rbEatIn.CheckedChanged += new System.EventHandler(this.rbEatIn_CheckedChanged);
+            this.numericUpDown1.BackColor = System.Drawing.Color.Olive;
+            this.numericUpDown1.Font = new System.Drawing.Font("Simplified Arabic Fixed", 25.2F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.numericUpDown1.ForeColor = System.Drawing.Color.White;
+            this.numericUpDown1.Location = new System.Drawing.Point(637, 480);
+            this.numericUpDown1.Name = "numericUpDown1";
+            this.numericUpDown1.Size = new System.Drawing.Size(120, 53);
+            this.numericUpDown1.TabIndex = 21;
+            this.numericUpDown1.UpDownAlign = System.Windows.Forms.LeftRightAlignment.Left;
+            this.numericUpDown1.Value = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
+            this.numericUpDown1.ValueChanged += new System.EventHandler(this.numericUpDown1_ValueChanged);
             // 
-            // rbTakeOut
+            // label2
             // 
-            this.rbTakeOut.AutoSize = true;
-            this.rbTakeOut.Location = new System.Drawing.Point(216, 50);
-            this.rbTakeOut.Name = "rbTakeOut";
-            this.rbTakeOut.Size = new System.Drawing.Size(159, 38);
-            this.rbTakeOut.TabIndex = 8;
-            this.rbTakeOut.TabStop = true;
-            this.rbTakeOut.Tag = "40";
-            this.rbTakeOut.Text = "Take Out";
-            this.rbTakeOut.UseVisualStyleBackColor = true;
-            this.rbTakeOut.CheckedChanged += new System.EventHandler(this.rbTakeOut_CheckedChanged);
+            this.label2.AutoSize = true;
+            this.label2.BackColor = System.Drawing.Color.White;
+            this.label2.Font = new System.Drawing.Font("Andalus", 22.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(192)))), ((int)(((byte)(192)))), ((int)(((byte)(0)))));
+            this.label2.Location = new System.Drawing.Point(321, 474);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(297, 59);
+            this.label2.TabIndex = 22;
+            this.label2.Text = "Number of Pizza:";
             // 
             // Form1
             // 
@@ -440,7 +472,9 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.ClientSize = new System.Drawing.Size(1258, 606);
+            this.ClientSize = new System.Drawing.Size(1306, 606);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.numericUpDown1);
             this.Controls.Add(this.btnReset);
             this.Controls.Add(this.btnOrderPizza);
             this.Controls.Add(this.lbTP);
@@ -469,6 +503,7 @@
             this.gbToppings.PerformLayout();
             this.gbWhereToEat.ResumeLayout(false);
             this.gbWhereToEat.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.numericUpDown1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -507,6 +542,8 @@
         private System.Windows.Forms.Button btnReset;
         private System.Windows.Forms.RadioButton rbEatIn;
         private System.Windows.Forms.RadioButton rbTakeOut;
+        private System.Windows.Forms.NumericUpDown numericUpDown1;
+        private System.Windows.Forms.Label label2;
     }
 }
 
